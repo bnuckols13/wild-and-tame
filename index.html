@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild & Tame - Expressive Arts Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --sage-green: #87A878;
+            --earth-green: #6B8E23;
+            --warm-rose: #FDA4AF;
+            --soft-coral: #F4A09C;
+            --soft-purple: #C084FC;
+            --calm-blue: #93C5FD;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --cream: #FFF8E7;
+            --forest-deep: #2F4F4F;
+            --wild-amber: #D97706;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-wild: linear-gradient(135deg, #6B8E23 0%, #D97706 100%);
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #87A87815 0%, #6B8E2315 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.25;
+            animation: float 25s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle1 {
+            width: 400px;
+            height: 400px;
+            background: var(--earth-green);
+            top: -150px;
+            right: -150px;
+        }
+
+        .bg-circle2 {
+            width: 350px;
+            height: 350px;
+            background: var(--wild-amber);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -8s;
+        }
+
+        .bg-circle3 {
+            width: 300px;
+            height: 300px;
+            background: var(--sage-green);
+            top: 40%;
+            right: 15%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.15); }
+            66% { transform: translate(-30px, 30px) scale(0.85); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: var(--gradient-wild);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--forest-deep);
+            font-size: 1.2rem;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-wild);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-wild);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-size: 1.9rem;
+        }
+
+        /* Quote Section */
+        .quote-box {
+            background: linear-gradient(135deg, rgba(107, 142, 35, 0.08) 0%, rgba(217, 119, 6, 0.08) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--earth-green);
+            margin: 2rem 0;
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--forest-deep);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            text-align: right;
+            color: var(--warm-gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Meditation Box */
+        .meditation-box {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .meditation-box h3 {
+            color: var(--earth-green);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .meditation-box p {
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, var(--pearl) 0%, white 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 2px solid rgba(107, 142, 35, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(107, 142, 35, 0.2);
+            border-color: var(--earth-green);
+        }
+
+        .concept-card h3 {
+            color: var(--earth-green);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .concept-symbol {
+            font-size: 1.5rem;
+        }
+
+        .concept-card p {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Station Cards */
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .station-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .station-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            border-color: var(--earth-green);
+        }
+
+        .station-card.visited {
+            border-color: var(--sage-green);
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.03) 0%, white 100%);
+        }
+
+        .station-symbol {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+
+        .station-card h3 {
+            color: var(--earth-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .station-card .subtitle-text {
+            color: var(--warm-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .station-description {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--pearl);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--slate);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--earth-green);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .prompt-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .prompt-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.05) 0%, rgba(217, 119, 6, 0.05) 100%);
+            border-radius: 12px;
+            border-left: 3px solid var(--earth-green);
+            color: var(--slate);
+            line-height: 1.7;
+        }
+
+        .prompt-list li strong {
+            color: var(--earth-green);
+        }
+
+        /* Progress Tracker */
+        .progress-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(107, 142, 35, 0.05) 0%, rgba(135, 168, 120, 0.05) 100%);
+            border-radius: 16px;
+        }
+
+        .progress-section h3 {
+            color: var(--earth-green);
+            margin-bottom: 1rem;
+        }
+
+        .progress-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .progress-badge {
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            background: white;
+            border: 2px solid rgba(107, 142, 35, 0.2);
+            font-size: 0.9rem;
+            color: var(--warm-gray);
+            transition: all 0.3s ease;
+        }
+
+        .progress-badge.completed {
+            background: var(--gradient-wild);
+            color: white;
+            border-color: var(--earth-green);
+        }
+
+        /* Button */
+        .btn {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-wild);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(107, 142, 35, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(107, 142, 35, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--earth-green);
+            border: 2px solid var(--earth-green);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(107, 142, 35, 0.1);
+        }
+
+        /* Integration */
+        .integration-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 2px solid var(--sage-green);
+        }
+
+        .integration-box h3 {
+            color: var(--earth-green);
+            margin-bottom: 1rem;
+        }
+
+        .integration-box textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid rgba(107, 142, 35, 0.3);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.7;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .integration-box textarea:focus {
+            outline: none;
+            border-color: var(--earth-green);
+            box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.1);
+        }
+
+        .reflection-result {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(147, 197, 253, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .reflection-result.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        .reflection-result h4 {
+            color: var(--earth-green);
+            margin-bottom: 1rem;
+        }
+
+        .reflection-result p {
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--warm-rose);
+        }
+
+        .info-box p {
+            color: var(--slate);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .modal-content { padding: 2rem; }
+            .nav-pills { flex-direction: column; align-items: stretch; }
+            .btn-secondary { margin-left: 0; margin-top: 1rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background -->
+    <div class="bg-circle bg-circle1"></div>
+    <div class="bg-circle bg-circle2"></div>
+    <div class="bg-circle bg-circle3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Wild & Tame</h1>
+            <p class="subtitle">Reclaiming Your Untamed Self Through Creative Expression</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">Opening</button>
+            <button class="nav-pill" onclick="showPage(1)">Understanding</button>
+            <button class="nav-pill" onclick="showPage(2)">Creative Journey</button>
+            <button class="nav-pill" onclick="showPage(3)">Integration</button>
+        </div>
+
+        <!-- PAGE 1: OPENING MEDITATION -->
+        <div class="page active" id="page0">
+            <div class="card">
+                <h2>Welcome to Your Wild & Tame Journey</h2>
+                
+                <div style="background: linear-gradient(135deg, rgba(94, 234, 212, 0.08) 0%, rgba(147, 197, 253, 0.08) 100%); padding: 2rem; border-radius: 16px; margin-bottom: 2rem; border-left: 4px solid var(--deep-teal);">
+                    <h3 style="color: var(--deep-teal); margin-bottom: 1rem; font-size: 1.4rem;">Process vs. Outcome: What Matters Here</h3>
+                    
+                    <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1rem;">
+                        <strong>In expressive arts therapy, we prioritize PROCESS over PRODUCT.</strong> This means:
+                    </p>
+                    
+                    <ul style="color: var(--slate); line-height: 2; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                        <li><strong>Your creative work doesn't need to be "good."</strong> It doesn't need to be beautiful, impressive, or Instagram-worthy. It needs to be honest.</li>
+                        <li><strong>No one is grading your art.</strong> This isn't art class. This is therapeutic exploration using creative mediums as a language for what words can't reach.</li>
+                        <li><strong>Messy is welcome.</strong> Raw is welcome. "I don't know what I'm doing" is welcome. Your wild self doesn't create for applause—it creates for truth.</li>
+                        <li><strong>The healing happens in the DOING, not in what you produce.</strong> It's the act of moving, writing, drawing, sounding that unlocks something in you—not the final product.</li>
+                    </ul>
+                    
+                    <p style="color: var(--forest-deep); line-height: 1.8; margin-bottom: 1rem; font-weight: 600;">
+                        Your tame self might want to make something "correct" or "impressive." That's the part of you that learned to perform for approval. 
+                        Today, we're giving your wild self permission to make a mess, to experiment, to fail, to be imperfect.
+                    </p>
+                    
+                    <div style="background: white; padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem;">
+                        <p style="color: var(--earth-green); font-weight: 600; margin-bottom: 0.5rem;">Remember:</p>
+                        <p style="color: var(--slate); line-height: 1.7; margin: 0;">
+                            If you feel stuck, perfectionist, or worried about "doing it right"—that's your tame self talking. 
+                            Take a breath. You can't do this wrong. The only requirement is showing up and engaging honestly with whatever emerges.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="quote-box">
+                    <p class="quote-text">
+                        "We were born to be real, not to be perfect. We are here to be our wild, 
+                        authentic selves, not tame versions that fit neatly into boxes others have built."
+                    </p>
+                    <p class="quote-author">— Adapted from Clarissa Pinkola Estés</p>
+                </div>
+
+                <div class="meditation-box">
+                    <h3>Opening Meditation: Meeting Your Wild & Tame Selves</h3>
+                    
+                    <p><strong>Find a comfortable position.</strong> Close your eyes if that feels safe, or soften your gaze.</p>
+                    
+                    <p>Take three deep breaths. With each exhale, allow yourself to arrive more fully in this moment.</p>
+                    
+                    <p><strong>Imagine yourself as a wild creature...</strong> What animal comes to mind? Notice how this wild self moves through the world—untamed, authentic, unburdened by others' expectations. This is the part of you that howls at the moon, that runs free, that speaks truth without apology. Notice where you feel this wildness in your body.</p>
+                    
+                    <p><strong>Now imagine your tame self...</strong> The part that has learned to sit quietly, to please others, to fit into spaces that were never meant for your full expression. Notice this part without judgment—it has protected you, helped you survive, earned you safety and belonging. Notice where you feel this tameness in your body.</p>
+                    
+                    <p><strong>Hold both.</strong> The wild and the tame. The feral and the domesticated. The authentic and the adapted. Both have wisdom. Both deserve honoring.</p>
+                    
+                    <p><strong>Set an intention:</strong> What would it mean to give your wild self more room to breathe today? What would it mean to thank your tame self for its service, while loosening its grip?</p>
+                    
+                    <p>When you're ready, gently return your awareness to this space.</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Remember:</strong> This is not about rejecting adaptation or becoming reckless. It's about reclaiming the parts of yourself that got caged for safety—and deciding consciously when to be wild, when to be tame, and when to be both.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: UNDERSTANDING -->
+        <div class="page" id="page1">
+            <div class="card">
+                <h2>Understanding the Wild & Tame Dialectic</h2>
+                
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    We all contain both wild and tame energies. The wild is our authentic, unfiltered self—creative, 
+                    spontaneous, fierce, vulnerable. The tame is the adapted self—the part that learned to follow rules, 
+                    please others, fit in, stay safe. Neither is bad. Both are necessary. The question is: Who's in charge?
+                </p>
+
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᚹ</span> The Wild Self</h3>
+                        <p>Your authentic, untamed nature. The part of you that existed before you learned to mask, 
+                        perform, or shrink. It speaks in gut feelings, creative impulses, and boundary-setting rage. 
+                        It knows what it wants and isn't afraid to howl.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᚦ</span> The Tame Self</h3>
+                        <p>Your adapted persona. The part that learned social rules, internalized others' expectations, 
+                        and developed strategies for belonging. It keeps you safe, employed, and connected—but sometimes 
+                        at the cost of your authenticity.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᛗ</span> The Tension</h3>
+                        <p>Wild wants freedom. Tame wants safety. Wild wants to scream. Tame wants to be polite. 
+                        This tension isn't a problem to solve—it's a dialectic to navigate. Both truths can coexist.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᛉ</span> Conscious Choice</h3>
+                        <p>Healing isn't about becoming fully wild (chaos) or fully tame (suppression). It's about 
+                        conscious choice: "I'm choosing to be professional right now" vs. "I've forgotten I have a choice."</p>
+                    </div>
+                </div>
+
+                <div class="meditation-box">
+                    <h3>Why This Matters for Healing</h3>
+                    <p>Many of us were taught to cage our wildness for safety—especially if we're neurodivergent, 
+                    queer, women, people of color, or have experienced trauma. We learned that our authentic selves 
+                    were "too much" or "not enough." We domesticated ourselves to survive.</p>
+                    
+                    <p>But chronic self-suppression leads to: depression, anxiety, burnout, resentment, disconnection 
+                    from intuition, creative stagnation, and a haunting sense of living someone else's life.</p>
+                    
+                    <p><strong>Today's work:</strong> We're going to meet both the wild and tame parts of ourselves 
+                    through creative expression—and explore what it would mean to choose wildness more often.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Key Concepts for Your Journey</h2>
+                
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᛊ</span> Masking vs. Authenticity</h3>
+                        <p>Masking is wearing a costume to be acceptable. Authenticity is showing up as yourself. 
+                        Many neurodivergent folks, trauma survivors, and marginalized people have become experts at 
+                        masking—often without realizing it's happening.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᚱ</span> The Cost of Domestication</h3>
+                        <p>What did you have to tame to be loved? Your volume? Your emotions? Your opinions? Your body? 
+                        Your desires? The bill for chronic self-suppression always comes due—usually in the form of 
+                        exhaustion, illness, or sudden collapse.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᛏ</span> Reclaiming Wildness</h3>
+                        <p>This doesn't mean being reckless or unkind. It means: speaking your truth, honoring your 
+                        needs, setting boundaries, following your intuition, creating without permission, taking up 
+                        space, and refusing to shrink.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h3><span class="concept-symbol">ᛒ</span> Both/And Thinking</h3>
+                        <p>You can be professional AND authentic. Boundaried AND loving. Wild AND responsible. 
+                        Fierce AND tender. The goal isn't to choose—it's to integrate. To know when to be what, 
+                        and to do it consciously.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: CREATIVE STATIONS -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2>Seven Stations of Creative Exploration</h2>
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Move between stations at your own pace. There's no right order, no requirement to visit all stations, 
+                    and no "correct" way to engage. Let your wild self lead. Your tame self can rest.
+                </p>
+
+                <div class="progress-section">
+                    <h3>Your Journey Progress</h3>
+                    <div class="progress-badges">
+                        <span class="progress-badge" data-station="visual">▽ Visual Arts</span>
+                        <span class="progress-badge" data-station="movement">∞ Movement</span>
+                        <span class="progress-badge" data-station="music">♪ Music</span>
+                        <span class="progress-badge" data-station="writing">⌘ Writing</span>
+                        <span class="progress-badge" data-station="drama">◇ Drama</span>
+                        <span class="progress-badge" data-station="fashion">✧ Fashion</span>
+                        <span class="progress-badge" data-station="intuitive">※ Open Intuitive</span>
+                    </div>
+                </div>
+
+                <div class="station-grid">
+                    <!-- Station 1: Visual Arts -->
+                    <div class="station-card" onclick="openStation('visual')">
+                        <span class="station-symbol">▽</span>
+                        <h3>Visual Arts</h3>
+                        <p class="subtitle-text">Collage • Drawing • Painting • Clay</p>
+                        <p class="station-description">
+                            Create visual representations of your wild and tame selves. What colors, shapes, and textures 
+                            represent each? What happens when they meet on the page?
+                        </p>
+                    </div>
+
+                    <!-- Station 2: Movement -->
+                    <div class="station-card" onclick="openStation('movement')">
+                        <span class="station-symbol">∞</span>
+                        <h3>Movement & Dance</h3>
+                        <p class="subtitle-text">Embodied Expression • Somatic Exploration</p>
+                        <p class="station-description">
+                            Dance your wildness. Move your tameness. Let your body tell the story of domestication 
+                            and the story of breaking free. No "correct" movements—just truth.
+                        </p>
+                    </div>
+
+                    <!-- Station 3: Music -->
+                    <div class="station-card" onclick="openStation('music')">
+                        <span class="station-symbol">♪</span>
+                        <h3>Music & Sound</h3>
+                        <p class="subtitle-text">Voice • Rhythm • Instruments • Playlist</p>
+                        <p class="station-description">
+                            Create sounds of wildness and tameness. What does your uncaged voice sound like? What 
+                            songs represent your journey from domestication to liberation?
+                        </p>
+                    </div>
+
+                    <!-- Station 4: Writing -->
+                    <div class="station-card" onclick="openStation('writing')">
+                        <span class="station-symbol">⌘</span>
+                        <h3>Writing</h3>
+                        <p class="subtitle-text">Poetry • Fiction • Creative Nonfiction</p>
+                        <p class="station-description">
+                            Write letters between your wild and tame selves. Tell the story of what got tamed. 
+                            Imagine a future where both can coexist. Let your words run free.
+                        </p>
+                    </div>
+
+                    <!-- Station 5: Drama -->
+                    <div class="station-card" onclick="openStation('drama')">
+                        <span class="station-symbol">◇</span>
+                        <h3>Drama & Performance</h3>
+                        <p class="subtitle-text">Role Play • Embodiment • Theater</p>
+                        <p class="station-description">
+                            Perform your wild self and your tame self. Enact conversations between them. What does 
+                            each need? What would reconciliation look like?
+                        </p>
+                    </div>
+
+                    <!-- Station 6: Fashion -->
+                    <div class="station-card" onclick="openStation('fashion')">
+                        <span class="station-symbol">✧</span>
+                        <h3>Fashion & Adornment</h3>
+                        <p class="subtitle-text">Costume • Accessories • Body Art</p>
+                        <p class="station-description">
+                            How does your wild self want to be adorned? What would you wear if you never had to 
+                            be "appropriate"? Create wearable art that expresses your untamed nature.
+                        </p>
+                    </div>
+
+                    <!-- Station 7: Open Intuitive -->
+                    <div class="station-card" onclick="openStation('intuitive')">
+                        <span class="station-symbol">※</span>
+                        <h3>Open Intuitive</h3>
+                        <p class="subtitle-text">Follow Your Creative Instinct</p>
+                        <p class="station-description">
+                            No structure. No prompts. Just you and whatever creative medium calls to you. 
+                            Let your wild self choose. Trust the process.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: INTEGRATION -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>Integration & Reflection</h2>
+                
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Take time to reflect on your creative journey through wildness and tameness. What emerged? 
+                    What surprised you? What do you want to remember?
+                </p>
+
+                <div class="integration-box">
+                    <h3>What did your wild self want to express today?</h3>
+                    <textarea id="reflection1" placeholder="Let your wild self speak here..."></textarea>
+                </div>
+
+                <div class="integration-box">
+                    <h3>What did you learn about your tame self?</h3>
+                    <textarea id="reflection2" placeholder="With compassion, explore what you learned..."></textarea>
+                </div>
+
+                <div class="integration-box">
+                    <h3>What does it feel like in your body to honor both wild and tame?</h3>
+                    <textarea id="reflection3" placeholder="Notice sensations, emotions, energy..."></textarea>
+                </div>
+
+                <div class="integration-box">
+                    <h3>What would it mean to give your wild self more freedom in daily life?</h3>
+                    <textarea id="reflection4" placeholder="One small step, one brave choice..."></textarea>
+                </div>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <button class="btn" onclick="generateSummary()">Generate Reflection Summary</button>
+                    <button class="btn btn-secondary" onclick="clearReflections()">Start Fresh</button>
+                </div>
+
+                <div id="summaryResult" class="reflection-result"></div>
+            </div>
+
+            <div class="card">
+                <h2>Closing Meditation: The Both/And Promise</h2>
+                
+                <div class="meditation-box">
+                    <p>Place one hand on your heart. Feel your heartbeat—wild and untamed, yet following a rhythm.</p>
+                    
+                    <p>Your heart knows how to be both wild and structured. It doesn't have to choose. Neither do you.</p>
+                    
+                    <p><strong>You can be:</strong></p>
+                    <ul style="color: var(--slate); line-height: 2; margin: 1rem 0;">
+                        <li>Professional AND authentic</li>
+                        <li>Responsible AND spontaneous</li>
+                        <li>Kind AND boundaried</li>
+                        <li>Tame when you choose AND wild when you need</li>
+                    </ul>
+                    
+                    <p>The wildness you touched today is always available. It lives in your bones, in your breath, 
+                    in your creative impulse. You don't have to cage it to be safe. You can learn to let it out in 
+                    ways that serve you.</p>
+                    
+                    <p><strong>Your tame self isn't the enemy.</strong> Thank it for keeping you alive, for helping 
+                    you belong, for all the ways it protected you. And gently, lovingly, teach it that you're safe 
+                    enough now to be more of yourself.</p>
+                    
+                    <p>Take three deep breaths. With each exhale, let yourself be a little wilder, a little more free.</p>
+                    
+                    <p><em>You were born wild. You can remember how.</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR STATION DETAILS -->
+    <div id="stationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeStation()">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Station content
+        const stationContent = {
+            visual: {
+                title: "▽ Visual Arts Station",
+                subtitle: "Wild & Tame Through Image",
+                prompts: [
+                    "<strong>Create a split portrait:</strong> One side showing your wild self, one side showing your tame self. What colors, shapes, and textures represent each?",
+                    "<strong>Collage your domestication story:</strong> Find or create images representing what you had to tame (your voice, body, emotions, desires) to be acceptable.",
+                    "<strong>Paint your liberation:</strong> What would it look like to break out of the cage? Use color, movement, and energy to express freedom.",
+                    "<strong>Clay work:</strong> Sculpt your wild self and your tame self. What happens when you place them together? Do they fight? Dance? Merge?",
+                    "<strong>Draw the mask you wear:</strong> Then draw what's underneath. Be honest. Be fierce. Be free.",
+                    "<strong>Create a visual manifesto:</strong> What would your wild self say to the world? Make it bold, make it big, make it unapologetic."
+                ]
+            },
+            movement: {
+                title: "∞ Movement & Dance Station",
+                subtitle: "Embodying Wild & Tame",
+                prompts: [
+                    "<strong>Dance your wild self:</strong> How does your untamed body want to move? Big, small, fast, slow, wild, feral, free. No judgment, just movement.",
+                    "<strong>Move your tame self:</strong> Notice how you hold yourself back. Dance the smallness, the constraint, the careful control. Then shake it off.",
+                    "<strong>The transformation dance:</strong> Begin tame—controlled, proper, small. Gradually let wildness emerge. End as purely wild as you can.",
+                    "<strong>Boundaries in motion:</strong> Practice saying NO with your body. Push away. Stomp. Take up space. Your wild self knows how to protect you.",
+                    "<strong>Dance a conversation:</strong> Move as your wild self, then switch to your tame self. Let them have a physical dialogue. What emerges?",
+                    "<strong>Find your wild walk:</strong> How would you move through the world if you knew you were allowed to take up space? Try it right now."
+                ]
+            },
+            music: {
+                title: "♪ Music & Sound Station",
+                subtitle: "The Sound of Liberation",
+                prompts: [
+                    "<strong>Your wild voice:</strong> What sound wants to come out of you that you usually suppress? Scream, growl, laugh, sing, howl. Let it out.",
+                    "<strong>Rhythm of constraint:</strong> Create a repetitive, controlled beat representing your tame self. Then break the pattern. Go wild with it.",
+                    "<strong>Playlist for your wild self:</strong> What songs make you feel untamed? Create a playlist that reminds you who you really are.",
+                    "<strong>The sound of NO:</strong> Practice making sounds of refusal, boundary, protection. Your wild self is allowed to be loud about what it doesn't want.",
+                    "<strong>Duet with yourself:</strong> Create two soundscapes—one for wild, one for tame. Play them together. What happens?",
+                    "<strong>Liberation song:</strong> Write or improvise lyrics about breaking free, being yourself, refusing to shrink. Sing it like you mean it."
+                ]
+            },
+            writing: {
+                title: "⌘ Writing Station",
+                subtitle: "Stories of Wild & Tame",
+                prompts: [
+                    "<strong>Letter from your wild self to your tame self:</strong> What does your wild self want your tame self to know? Write with fury, love, truth.",
+                    "<strong>The moment you got tamed:</strong> Tell the story. What happened? Who said you were too much? How did you learn to shrink? Be specific. Be honest.",
+                    "<strong>Poetry of breaking free:</strong> Write a poem about liberation. Use animal imagery, nature metaphors, fierce language. Let it be raw.",
+                    "<strong>Fiction: The Day They Stopped Performing:</strong> Write a story about someone who wakes up one day and refuses to pretend anymore. What happens?",
+                    "<strong>List what you're done apologizing for:</strong> Your volume. Your needs. Your body. Your boundaries. Your truth. Make the list long.",
+                    "<strong>A manifesto for your wild self:</strong> Write your rules for living untamed. 'I will no longer...' 'I refuse to...' 'From now on...'"
+                ]
+            },
+            drama: {
+                title: "◇ Drama & Performance Station",
+                subtitle: "Performing Wild & Tame",
+                prompts: [
+                    "<strong>Dialogue between wild and tame:</strong> Perform a conversation. Wild self wants freedom. Tame self wants safety. What do they say to each other?",
+                    "<strong>Embody both extremes:</strong> Spend 2 minutes fully embodying your most tame, controlled, 'appropriate' self. Then 2 minutes as purely wild. Notice the difference.",
+                    "<strong>The unmasking scene:</strong> Perform the moment of taking off the mask. What does it feel like? What does it look like? Make it theatrical.",
+                    "<strong>Your 'proper' performance vs. your authentic self:</strong> Show how you act in a professional setting. Then show who you really are. Exaggerate both.",
+                    "<strong>The boundary scene:</strong> Practice saying NO to an imaginary person who wants you to be smaller. Use your body, your voice, your wild self.",
+                    "<strong>Reconciliation performance:</strong> Create a scene where wild and tame make peace. What would that look like? How do they honor each other?"
+                ]
+            },
+            fashion: {
+                title: "✧ Fashion & Adornment Station",
+                subtitle: "Wearing Your Wild Self",
+                prompts: [
+                    "<strong>Design your wild outfit:</strong> What would you wear if you never had to be 'professional' or 'appropriate'? Sketch it, describe it, imagine it in detail.",
+                    "<strong>Create wearable art:</strong> Make something you can actually wear that represents your untamed self—a bracelet, a mask, a crown, anything.",
+                    "<strong>Body as canvas:</strong> Imagine (or actually do) temporary body art that represents your wild nature. What symbols? What colors? Where on your body?",
+                    "<strong>Costume of constraint:</strong> What do you wear that makes you feel tame? Now imagine taking it off. What would you put on instead?",
+                    "<strong>Accessories of power:</strong> Create or imagine adornments that make you feel fierce, protected, wild. Armor? Feathers? Claws? What calls to you?",
+                    "<strong>Your liberation look:</strong> If you woke up tomorrow completely free to be yourself, how would you present to the world? Design that version."
+                ]
+            },
+            intuitive: {
+                title: "※ Open Intuitive Station",
+                subtitle: "Trust Your Wild Instinct",
+                prompts: [
+                    "<strong>No rules.</strong> Your wild self knows what it needs to create. Trust it. Follow it. Don't question it.",
+                    "<strong>Combine mediums:</strong> Mix drawing with movement. Collage with sound. Writing with clay. Let your creativity be untamed.",
+                    "<strong>Create without knowing why:</strong> Start moving your hand, your body, your voice—and see what emerges. Don't plan. Just be.",
+                    "<strong>Follow the impulse:</strong> What creative urge just arose? That's your wild self speaking. Do that thing right now, whatever it is.",
+                    "<strong>Make a mess:</strong> Literally. Creative chaos is allowed. Your wild self doesn't color inside the lines.",
+                    "<strong>Close your eyes and create:</strong> Whatever medium you choose, do it with your eyes closed. Let your wild self lead without your tame self's judgment."
+                ]
+            }
+        };
+
+        let visitedStations = new Set();
+
+        // Page navigation
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === pageIndex);
+            });
+            
+            pills.forEach((pill, index) => {
+                pill.classList.toggle('active', index === pageIndex);
+            });
+        }
+
+        // Open station modal
+        function openStation(stationId) {
+            const content = stationContent[stationId];
+            const modal = document.getElementById('stationModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Mark as visited
+            visitedStations.add(stationId);
+            updateProgress(stationId);
+            
+            // Build modal content
+            let promptsHtml = '<ul class="prompt-list">';
+            content.prompts.forEach(prompt => {
+                promptsHtml += `<li>${prompt}</li>`;
+            });
+            promptsHtml += '</ul>';
+            
+            modalBody.innerHTML = `
+                <h2>${content.title}</h2>
+                <p style="color: var(--warm-gray); font-style: italic; margin-bottom: 2rem;">${content.subtitle}</p>
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 2rem;">
+                    Choose one or more prompts to explore. There's no requirement to do all of them. 
+                    Let your wild self choose what calls to you.
+                </p>
+                ${promptsHtml}
+                <div class="info-box" style="margin-top: 2rem;">
+                    <p><strong>Remember:</strong> This is process, not product. Your creative expression doesn't have 
+                    to be "good" or "beautiful." It just has to be yours. Let it be messy, fierce, honest, wild.</p>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        // Close modal
+        function closeStation() {
+            document.getElementById('stationModal').classList.remove('show');
+        }
+
+        // Update progress badges
+        function updateProgress(stationId) {
+            const badge = document.querySelector(`[data-station="${stationId}"]`);
+            if (badge) {
+                badge.classList.add('completed');
+            }
+            
+            // Also mark the station card as visited
+            const cards = document.querySelectorAll('.station-card');
+            cards.forEach(card => {
+                if (card.getAttribute('onclick').includes(stationId)) {
+                    card.classList.add('visited');
+                }
+            });
+        }
+
+        // Generate summary
+        function generateSummary() {
+            const r1 = document.getElementById('reflection1').value;
+            const r2 = document.getElementById('reflection2').value;
+            const r3 = document.getElementById('reflection3').value;
+            const r4 = document.getElementById('reflection4').value;
+            
+            if (!r1 && !r2 && !r3 && !r4) {
+                alert('Please respond to at least one reflection prompt to generate a summary.');
+                return;
+            }
+            
+            const summaryDiv = document.getElementById('summaryResult');
+            const stationsVisited = visitedStations.size;
+            
+            let summaryHtml = `
+                <h4>Your Wild & Tame Journey Summary</h4>
+                <p><strong>Stations explored:</strong> You visited ${stationsVisited} creative station${stationsVisited !== 1 ? 's' : ''} today.</p>
+            `;
+            
+            if (r1) {
+                summaryHtml += `
+                    <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                        <h4 style="color: var(--earth-green); margin-bottom: 0.5rem;">Your Wild Self's Voice</h4>
+                        <p>${r1}</p>
+                    </div>
+                `;
+            }
+            
+            if (r2) {
+                summaryHtml += `
+                    <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                        <h4 style="color: var(--earth-green); margin-bottom: 0.5rem;">Understanding Your Tame Self</h4>
+                        <p>${r2}</p>
+                    </div>
+                `;
+            }
+            
+            if (r3) {
+                summaryHtml += `
+                    <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                        <h4 style="color: var(--earth-green); margin-bottom: 0.5rem;">Embodied Awareness</h4>
+                        <p>${r3}</p>
+                    </div>
+                `;
+            }
+            
+            if (r4) {
+                summaryHtml += `
+                    <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 12px;">
+                        <h4 style="color: var(--earth-green); margin-bottom: 0.5rem;">Moving Forward</h4>
+                        <p>${r4}</p>
+                    </div>
+                `;
+            }
+            
+            summaryHtml += `
+                <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(107, 142, 35, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%); border-radius: 12px;">
+                    <p style="color: var(--earth-green); font-weight: 600; margin-bottom: 1rem;">Remember This:</p>
+                    <p style="color: var(--slate);">
+                        You don't have to choose between wild and tame. You can be both. The wildness you touched today 
+                        is always available—it lives in your bones, in your breath, in your creative fire. You were born 
+                        wild. You can remember how. Start small. Speak one truth. Set one boundary. Take up one inch more 
+                        of space. Your wild self will meet you there.
+                    </p>
+                </div>
+            `;
+            
+            summaryDiv.innerHTML = summaryHtml;
+            summaryDiv.classList.add('show');
+            summaryDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Clear reflections
+        function clearReflections() {
+            if (confirm('This will clear all your reflections. Are you sure?')) {
+                document.querySelectorAll('textarea').forEach(textarea => {
+                    textarea.value = '';
+                });
+                document.getElementById('summaryResult').classList.remove('show');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('stationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStation();
+            }
+        });
+
+        // Animate station cards on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.station-card').forEach((card, index) => {
+                card.style.animation = `fadeIn 0.6s ease ${index * 0.1}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
